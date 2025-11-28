@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="MRI配置">
+<title>MRI配置決めツール</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/*==========================
+    MOBILE OPTIMIZED THEME
+==========================*/
+:root {
+    --bg-primary: #F8FAFC;
+    --bg-secondary: #FFFFFF;
+    --surface: #FFFFFF;
+    --surface-hover: #F1F5F9;
+    --border-light: #E2E8F0;
+    --border-medium: #CBD5E1;
+    
+    --accent-primary: #0EA5E9;
+    --accent-secondary: #06B6D4;
+    --accent-hover: #0284C7;
+    --accent-light: #E0F2FE;
+    
+    --success: #10B981;
+    --danger: #EF4444;
+    
+    --text-primary: #0F172A;
+    --text-secondary: #475569;
+    --text-tertiary: #94A3B8;
+    
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.15);
+    
+    --radius-sm: 10px;
+    --radius-md: 14px;
+    --radius-lg: 18px;
+    
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/*==========================
+    GLOBAL
+==========================*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    padding-bottom: 40px;
+}
+
+/*==========================
+    HEADER
+==========================*/
+.app-header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border-light);
+    padding: 20px 20px 16px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: var(--shadow-sm);
+}
+
+.app-header h1 {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.02em;
+    margin-bottom: 4px;
+}
+
+.app-header .subtitle {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+/*==========================
+    MAIN CONTAINER
+==========================*/
+.container {
+    padding: 16px;
+    max-width: 100%;
+}
+
+/*==========================
+    SECTION
+==========================*/
+.section {
+    margin-bottom: 20px;
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    padding: 0 4px;
+}
+
+.section-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+}
+
+.section-title svg {
+    width: 18px;
+    height: 18px;
+    color: var(--accent-primary);
+}
+
+.section-badge {
+    background: var(--accent-light);
+    color: var(--accent-primary);
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/*==========================
+    CARD
+==========================*/
+.card {
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--border-light);
+    margin-bottom: 16px;
+}
+
+/*==========================
+    INPUT
+==========================*/
+.input-group {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+input[type="text"] {
+    flex: 1;
+    padding: 14px 16px;
+    border-radius: var(--radius-md);
+    border: 1.5px solid var(--border-medium);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font-size: 16px;
+    font-weight: 500;
+    font-family: 'Inter', sans-serif;
+    transition: var(--transition);
+}
+
+input[type="text"]:focus {
+    outline: none;
+    border-color: var(--accent-primary);
+    box-shadow: 0 0 0 4px var(--accent-light);
+}
+
+/*==========================
+    BUTTONS
+==========================*/
+button {
+    padding: 14px 20px;
+    border-radius: var(--radius-md);
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 15px;
+    transition: var(--transition);
+    font-family: 'Inter', sans-serif;
+    touch-action: manipulation;
+}
+
+.btn-primary {
+    background: var(--accent-primary);
+    color: white;
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-primary:active {
+    transform: scale(0.97);
+    background: var(--accent-hover);
+}
+
+.btn-danger {
+    background: transparent;
+    color: var(--danger);
+    border: 1px solid var(--border-light);
+    padding: 10px 16px;
+    font-size: 14px;
+}
+
+.btn-danger:active {
+    background: #FEF2F2;
+}
+
+.btn-lottery {
+    width: 100%;
+    padding: 20px;
+    font-size: 18px;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
+    color: white;
+    box-shadow: var(--shadow-lg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border-radius: var(--radius-lg);
+    margin-bottom: 20px;
+}
+
+.btn-lottery:active {
+    transform: scale(0.98);
+}
+
+/*==========================
+    NAME LIST
+==========================*/
+.name-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.name-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--bg-primary);
+    padding: 14px 16px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-light);
+    transition: var(--transition);
+}
+
+.name-item:active {
+    background: var(--surface-hover);
+}
+
+.name-item-content {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+}
+
+.name-text {
+    font-weight: 500;
+    font-size: 16px;
+    color: var(--text-primary);
+}
+
+input[type="checkbox"] {
+    width: 22px;
+    height: 22px;
+    cursor: pointer;
+    accent-color: var(--accent-primary);
+}
+
+/*==========================
+    RESULT BOXES
+==========================*/
+.result-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+}
+
+.result-box {
+    background: linear-gradient(135deg, var(--bg-primary) 0%, #FFFFFF 100%);
+    padding: 18px 20px;
+    border-radius: var(--radius-md);
+    border: 2px solid var(--border-light);
+    position: relative;
+    min-height: 80px;
+}
+
+.result-box::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    border-radius: 4px 0 0 4px;
+}
+
+.result-box.morning::before { background: linear-gradient(180deg, #0EA5E9 0%, #38BDF8 100%); }
+.result-box.noon::before { background: linear-gradient(180deg, #06B6D4 0%, #22D3EE 100%); }
+.result-box.night::before { background: linear-gradient(180deg, #8B5CF6 0%, #A78BFA 100%); }
+.result-box.free::before { background: linear-gradient(180deg, #10B981 0%, #34D399 100%); }
+
+.result-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-tertiary);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.result-label svg {
+    width: 14px;
+    height: 14px;
+}
+
+.result-names {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-primary);
+    line-height: 1.5;
+}
+
+/*==========================
+    HISTORY
+==========================*/
+.history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.history-item {
+    background: var(--bg-primary);
+    padding: 16px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-light);
+}
+
+.history-date {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent-primary);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.history-date svg {
+    width: 14px;
+    height: 14px;
+}
+
+.history-content {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text-secondary);
+}
+
+.history-content strong {
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+/*==========================
+    COLLAPSIBLE
+==========================*/
+.collapsible {
+    margin-bottom: 16px;
+}
+
+.collapsible-header {
+    background: var(--surface);
+    padding: 16px 20px;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-light);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+}
+
+.collapsible-header:active {
+    background: var(--surface-hover);
+}
+
+.collapsible-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.collapsible-title svg {
+    width: 18px;
+    height: 18px;
+    color: var(--accent-primary);
+}
+
+.collapsible-arrow {
+    transition: transform 0.3s;
+}
+
+.collapsible-arrow.open {
+    transform: rotate(180deg);
+}
+
+.collapsible-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out;
+}
+
+.collapsible-content.open {
+    max-height: 2000px;
+    transition: max-height 0.5s ease-in;
+}
+
+.collapsible-inner {
+    padding: 16px 4px;
+}
+
+/*==========================
+    EMPTY STATE
+==========================*/
+.empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--text-tertiary);
+}
+
+.empty-state svg {
+    opacity: 0.3;
+    margin-bottom: 12px;
+}
+
+.empty-text {
+    font-size: 14px;
+    font-weight: 500;
+}
+</style>
+
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="app-header">
+    <h1>MRI配置決めツール</h1>
+    <p class="subtitle">スマートな人員配置管理</p>
+</header>
+
+<div class="container">
+    <!-- 名前登録 -->
+    <div class="section">
+        <div class="section-header">
+            <div class="section-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                    <circle cx="12" cy="7" r="4"/>
+                </svg>
+                名前の登録
+            </div>
+            <span class="section-badge" id="nameCount">0名</span>
+        </div>
+        <div class="card">
+            <div class="input-group">
+                <input id="newName" type="text" placeholder="名前を入力" />
+                <button class="btn-primary" onclick="addName()">追加</button>
+            </div>
+            <div id="savedNames" class="name-list"></div>
+        </div>
+    </div>
+
+    <!-- 今日の対象者 -->
+    <div class="collapsible">
+        <div class="collapsible-header" onclick="toggleCollapsible('todayCollapse')">
+            <div class="collapsible-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="20 6 9 17 4 12"/>
+                </svg>
+                今日の対象者
+                <span class="section-badge" id="todayCount">0名</span>
+            </div>
+            <svg class="collapsible-arrow" id="todayArrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="6 9 12 15 18 9"/>
+            </svg>
+        </div>
+        <div class="collapsible-content" id="todayCollapse">
+            <div class="collapsible-inner">
+                <div id="todayList" class="name-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 抽選ボタン -->
+    <button class="btn-lottery" onclick="drawLottery()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+            <circle cx="8.5" cy="8.5" r="1.5"/>
+            <circle cx="15.5" cy="8.5" r="1.5"/>
+            <circle cx="8.5" cy="15.5" r="1.5"/>
+            <circle cx="15.5" cy="15.5" r="1.5"/>
+            <circle cx="12" cy="12" r="1.5"/>
+        </svg>
+        抽選を実行
+    </button>
+
+    <!-- 結果 -->
+    <div class="section">
+        <div class="section-header">
+            <div class="section-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                    <polyline points="14 2 14 8 20 8"/>
+                </svg>
+                抽選結果
+            </div>
+        </div>
+        <div class="result-grid">
+            <div class="result-box morning">
+                <div class="result-label">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="5"/>
+                        <line x1="12" y1="1" x2="12" y2="3"/>
+                    </svg>
+                    朝シフト (2名)
+                </div>
+                <div class="result-names" id="morning">-</div>
+            </div>
+            <div class="result-box noon">
+                <div class="result-label">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="5"/>
+                    </svg>
+                    昼シフト (2名)
+                </div>
+                <div class="result-names" id="noon">-</div>
+            </div>
+            <div class="result-box night">
+                <div class="result-label">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                    </svg>
+                    夜シフト (2名)
+                </div>
+                <div class="result-names" id="night">-</div>
+            </div>
+            <div class="result-box free">
+                <div class="result-label">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                    </svg>
+                    フリー枠
+                </div>
+                <div class="result-names" id="free">-</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 履歴 -->
+    <div class="collapsible">
+        <div class="collapsible-header" onclick="toggleCollapsible('historyCollapse')">
+            <div class="collapsible-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                    <line x1="16" y1="2" x2="16" y2="6"/>
+                    <line x1="8" y1="2" x2="8" y2="6"/>
+                    <line x1="3" y1="10" x2="21" y2="10"/>
+                </svg>
+                抽選履歴
+            </div>
+            <svg class="collapsible-arrow" id="historyArrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="6 9 12 15 18 9"/>
+            </svg>
+        </div>
+        <div class="collapsible-content" id="historyCollapse">
+            <div class="collapsible-inner">
+                <div id="history" class="history-list"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+/*==========================
+   COLLAPSIBLE
+==========================*/
+function toggleCollapsible(id) {
+    const content = document.getElementById(id);
+    const arrow = document.getElementById(id.replace('Collapse', 'Arrow'));
+    
+    content.classList.toggle('open');
+    arrow.classList.toggle('open');
+}
+
+/*==========================
+   NAME MANAGEMENT
+==========================*/
+function loadNames() {
+    return JSON.parse(localStorage.getItem("names")) || [];
+}
+function saveNames(names) {
+    localStorage.setItem("names", JSON.stringify(names));
+}
+
+function updateNameCount() {
+    const count = loadNames().length;
+    document.getElementById("nameCount").textContent = `${count}名`;
+}
+
+function updateTodayCount() {
+    const count = document.querySelectorAll("#todayList input:checked").length;
+    document.getElementById("todayCount").textContent = `${count}名`;
+}
+
+function addName() {
+    const input = document.getElementById("newName");
+    const name = input.value.trim();
+    if (!name) return;
+
+    const names = loadNames();
+    if (names.includes(name)) {
+        alert("この名前は既に登録されています。");
+        return;
+    }
+    names.push(name);
+    saveNames(names);
+
+    input.value = "";
+    renderNames();
+    renderTodayList();
+    updateNameCount();
+}
+
+function deleteName(target) {
+    if (!confirm(`${target} を削除しますか?`)) return;
+    const names = loadNames().filter(n => n !== target);
+    saveNames(names);
+    renderNames();
+    renderTodayList();
+    updateNameCount();
+}
+
+function renderNames() {
+    const names = loadNames();
+    const div = document.getElementById("savedNames");
+
+    if (names.length === 0) {
+        div.innerHTML = `
+            <div class="empty-state">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                    <polyline points="14 2 14 8 20 8"/>
+                    <line x1="12" y1="18" x2="12" y2="12"/>
+                    <line x1="9" y1="15" x2="15" y2="15"/>
+                </svg>
+                <p class="empty-text">名前を追加してください</p>
+            </div>
+        `;
+        return;
+    }
+
+    div.innerHTML = names.map(n => `
+        <div class="name-item">
+            <div class="name-item-content">
+                <span class="name-text">${n}</span>
+            </div>
+            <button class="btn-danger" onclick="deleteName('${n}')">削除</button>
+        </div>
+    `).join("");
+}
+
+/*==========================
+   TODAY CHECK LIST
+==========================*/
+function renderTodayList() {
+    const names = loadNames();
+    const div = document.getElementById("todayList");
+
+    if (names.length === 0) {
+        div.innerHTML = `
+            <div class="empty-state">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                    <circle cx="9" cy="7" r="4"/>
+                </svg>
+                <p class="empty-text">対象者を選択してください</p>
+            </div>
+        `;
+        return;
+    }
+
+    div.innerHTML = names.map(n => `
+        <div class="name-item">
+            <div class="name-item-content">
+                <input type="checkbox" id="check-${n}" value="${n}" onchange="updateTodayCount()">
+                <label for="check-${n}" class="name-text">${n}</label>
+            </div>
+        </div>
+    `).join("");
+    
+    updateTodayCount();
+}
+
+/*==========================
+   DRAW LOTTERY
+==========================*/
+function drawLottery() {
+    const selected = [...document.querySelectorAll("#todayList input:checked")].map(cb => cb.value);
+    if (selected.length === 0) {
+        alert("今日の対象者を選択してください。");
+        return;
+    }
+
+    const shuffled = selected.sort(() => Math.random() - 0.5);
+
+    const morning = shuffled.splice(0,2);
+    const noon = shuffled.splice(0,2);
+    const night = shuffled.splice(0,2);
+    const free = shuffled;
+
+    document.getElementById("morning").textContent = morning.join(", ") || "-";
+    document.getElementById("noon").textContent = noon.join(", ") || "-";
+    document.getElementById("night").textContent = night.join(", ") || "-";
+    document.getElementById("free").textContent = free.join(", ") || "-";
+
+    saveHistory(morning, noon, night, free);
+    renderHistory();
+    
+    // スクロールして結果を表示
+    document.querySelector('.result-grid').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+/*==========================
+   HISTORY
+==========================*/
+function loadHistory() {
+    return JSON.parse(localStorage.getItem("history")) || {};
+}
+
+function saveHistory(m, n, nt, f) {
+    const history = loadHistory();
+    const now = new Date();
+    const dateKey = now.toISOString().slice(0,10);
+    const timeKey = now.toLocaleTimeString('ja-JP', { hour: '2-digit', minute: '2-digit' });
+    const fullKey = `${dateKey} ${timeKey}`;
+
+    history[fullKey] = { morning: m, noon: n, night: nt, free: f };
+
+    localStorage.setItem("history", JSON.stringify(history));
+}
+
+function renderHistory() {
+    const history = loadHistory();
+    const div = document.getElementById("history");
+
+    const keys = Object.keys(history).sort().reverse();
+    if (keys.length === 0) {
+        div.innerHTML = `
+            <div class="empty-state">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <circle cx="12" cy="12" r="10"/>
+                    <polyline points="12 6 12 12 16 14"/>
+                </svg>
+                <p class="empty-text">履歴はまだありません</p>
+            </div>
+        `;
+        return;
+    }
+
+    div.innerHTML = keys.map(datetime => {
+        const h = history[datetime];
+        return `
+            <div class="history-item">
+                <div class="history-date">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <polyline points="12 6 12 12 16 14"/>
+                    </svg>
+                    ${datetime}
+                </div>
+                <div class="history-content">
+                    <strong>朝:</strong> ${h.morning.join(", ") || "-"}<br>
+                    <strong>昼:</strong> ${h.noon.join(", ") || "-"}<br>
+                    <strong>夜:</strong> ${h.night.join(", ") || "-"}<br>
+                    <strong>フリー:</strong> ${h.free.join(", ") || "-"}
+                </div>
+            </div>
+        `;
+    }).join("");
+}
+
+/*==========================
+   INIT
+==========================*/
+renderNames();
+renderTodayList();
+renderHistory();
+updateNameCount();
+</script>
+
+</body>
+</html>
